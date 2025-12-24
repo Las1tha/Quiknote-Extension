@@ -1,0 +1,229 @@
+:root{
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --text: #111;
+  --muted: #666;
+  --accent: #4285f4;
+  --danger: #e05050;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  width: 600px;
+  height: 420px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Dark theme */
+body.dark {
+  --bg: #111318;
+  --card: #0f1417;
+  --text: #e6eef7;
+  --muted: #98a0ab;
+  --accent: #2b7cf6;
+  --danger: #ff7b7b;
+  --shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 100%;
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.sidebar {
+  width: 200px;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#searchInput {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+
+#newNoteBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.sidebar-controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toggle {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.import-export {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.import-export button, .file-label {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.file-label input[type="file"] {
+  display: none;
+}
+
+.notes-list {
+  margin-top: 10px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.note-item {
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.note-item:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+.note-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.note-snippet {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Editor */
+.editor {
+  flex: 1;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#titleInput {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text);
+}
+
+.editor-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#deleteBtn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: var(--danger);
+  color: #fff;
+  cursor: pointer;
+}
+
+#savedIndicator {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Text area */
+#contentArea {
+  margin-top: 10px;
+  flex: 1;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: none;
+  z-index: 999;
+  font-size: 13px;
+}
+.toast.show { display: block; }
+
+/* small screens fallback */
+@media (max-width: 660px) {
+  body { width: 420px; height: 640px; }
+  .container { flex-direction: column; }
+  .sidebar { width: auto; height: 220px; }
+  .notes-list { overflow: auto; }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quick Notes Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <input id="searchInput" type="text" placeholder="Search notes..." />
+        <button id="newNoteBtn" title="New Note">＋</button>
+      </div>
+
+      <div class="sidebar-controls">
+        <label class="toggle">
+          <input id="darkToggle" type="checkbox" />
+          <span>Dark</span>
+        </label>
+
+        <div class="import-export">
+          <button id="exportBtn">Export</button>
+          <label class="file-label">
+            <input id="importInput" type="file" accept="application/json" />
+            Import
+          </label>
+        </div>
+      </div>
+
+      <div id="notesList" class="notes-list"></div>
+    </aside>
+
+    <main class="editor">
+      <div class="editor-header">
+        <input id="titleInput" placeholder="Note title..." />
+        <div class="editor-meta">
+          <button id="deleteBtn" title="Delete note">Delete</button>
+          <span id="savedIndicator">Saved</span>
+        </div>
+      </div>
+
+      <textarea id="contentArea" placeholder="Write your note here..."></textarea>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

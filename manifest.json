@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Notes Pad",
+  "version": "1.1",
+  "description": "Multiple notes, dark mode, export/import, autosave, cloud sync and search.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/notepad16.png",
+      "32": "icons/notepad32.png",
+      "128": "icons/notepad128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/notepad16.png",
+    "32": "icons/notepad32.png",
+    "128": "icons/notepad128.png"
+  }
+}
